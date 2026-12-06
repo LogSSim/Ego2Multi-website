@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation.">
+  <title>Ego2Multi | Project page</title>
+  <link rel="icon" href="assets/ego2multi-icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="video-controls.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#abstract">Skip to the abstract</a>
+  <header class="page-header">
+    <div class="page-width">
+      <h1><span>Ego2Multi</span>Zero-Shot Transfer from Human Egocentric<br class="wide"> Demonstrations to Multi-View Robot Manipulation</h1>
+      <p class="authors"><span>Juyi Sheng<sup>1</sup>,</span> <span>Jinquan Zhang<sup>2</sup>,</span> <span>Lihao Lin,</span> <span>Yue Mo,</span> <span>jinglei Liang,</span> <span>Haojie Zhang,</span> <span>Dongfu Yin<sup>2</sup>,</span> <span>Mengyuan Liu<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Peking University</span><span><sup>2</sup> Shenzhen University</span></p>
+      <nav aria-label="Project links" class="project-links">
+        <a href="assets/ego2multi-paper.pdf">Paper</a>
+        <a href="https://github.com/LogSSim/Ego2Multi" aria-label="Code on GitHub">Code</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#demos">Demos</a>
+        <a href="#arx-r5">ARX R5</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section id="abstract" aria-labelledby="abstract-title">
+      <div class="section-heading"><h2 id="abstract-title">Abstract</h2></div>
+      <p class="abstract-text">Ego2Multi learns multi-view robot policies from single-camera human demonstrations without collecting robot demonstrations. In a shared tabletop marker frame, MuJoCo replay renders synchronized side views for the recorded head-camera observations. Using 50 human demonstrations per task, we post-train a dual-view flow-matching policy on paired real and simulated views with a common virtual-gripper representation. In simulation with heavy front-view occlusion, Ego2Multi achieves <strong>76.6%</strong> success compared with <strong>8.1%</strong> for the single-view baseline. On physical xArm and ARX R5 robots, it achieves <strong>76.7%</strong> overall success and <strong>70.8%</strong> under front-view occlusion.</p>
+      <figure class="paper-figure overview">
+        <a href="assets/research/overview.webp" aria-label="Open full-size Figure 1, Ego2Multi overview">
+          <img src="assets/research/overview.webp" width="1576" height="670" alt="Figure 1. A head-mounted camera records a human demonstration. Marker-aligned MuJoCo replay renders a synchronized side view. The learned policy transfers to robots with fixed front and side cameras." fetchpriority="high">
+        </a>
+        <figcaption><strong>Figure 1.</strong> Egocentric capture, marker-aligned simulation replay, and multi-view robot deployment.</figcaption>
+      </figure>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Method</h2></div>
+      <p class="method-summary"><strong>Egocentric capture</strong> starts with a single head-mounted RGB-D camera recording human demonstrations. We retarget hand motion to gripper poses and aperture commands in a <strong>shared tabletop marker frame</strong>. During <strong>real-to-sim replay</strong>, MuJoCo follows those trajectories to render a synchronized, calibrated side view. For <strong>paired real–sim training</strong>, a dual-view flow-matching policy learns from recorded head views and simulated side views with shared action labels. In <strong>real-world dual-view deployment</strong>, the frozen policy takes fixed front and side camera views, and the robot maps the predicted actions from the marker frame into its own base frame.</p>
+      <figure class="paper-figure">
+        <a href="assets/research/method.webp" aria-label="Open full-size method figure">
+          <img src="assets/research/method.webp" width="1596" height="677" alt="Method diagram showing paired real egocentric and simulated side-view post-training, and fixed front and side cameras for deployment." loading="lazy" decoding="async">
+        </a>
+        <figcaption><strong>Figure 2.</strong> Dual-view post-training and zero-shot deployment.</figcaption>
+      </figure>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-title">
+      <div class="section-heading"><h2 id="demos-title">Task demonstrations</h2></div>
+      <div class="video-labels" aria-hidden="true">
+        <span>Human egocentric view</span><span>Simulated side view</span><span>Physical rollout · 6×</span>
+      </div>
+
+      <article class="task">
+        <h3>Lemon into ring</h3>
+        <div class="task-videos">
+          <figure class="paired">
+            <figcaption class="mobile-label"><span>Human egocentric</span><span>Simulated side</span></figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/lemon-paired.jpg" src="assets/media/lemon-paired.mp4" aria-label="Lemon into ring, paired human and simulation views"></video>
+          </figure>
+          <figure class="rollout">
+            <figcaption class="mobile-label">Physical rollout · 6×</figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/lemon-real.jpg" src="assets/media/lemon-real.mp4" aria-label="Lemon into ring, physical rollout at six times speed"></video>
+          </figure>
+        </div>
+      </article>
+
+      <article class="task">
+        <h3>Red block into bowl</h3>
+        <div class="task-videos">
+          <figure class="paired">
+            <figcaption class="mobile-label"><span>Human egocentric</span><span>Simulated side</span></figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/red-paired.jpg" src="assets/media/red-paired.mp4" aria-label="Red block into bowl, paired human and simulation views"></video>
+          </figure>
+          <figure class="rollout">
+            <figcaption class="mobile-label">Physical rollout · 6×</figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/red-real.jpg" src="assets/media/red-real.mp4" aria-label="Red block into bowl, physical rollout at six times speed"></video>
+          </figure>
+        </div>
+      </article>
+
+      <article class="task">
+        <h3>Block stacking</h3>
+        <div class="task-videos">
+          <figure class="paired">
+            <figcaption class="mobile-label"><span>Human egocentric</span><span>Simulated side</span></figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/stack-paired.jpg" src="assets/media/stack-paired.mp4" aria-label="Block stacking, paired human and simulation views"></video>
+          </figure>
+          <figure class="rollout">
+            <figcaption class="mobile-label">Physical rollout · 6×</figcaption>
+            <video controls muted playsinline preload="none" poster="assets/media/stack-real.jpg" src="assets/media/stack-real.mp4" aria-label="Block stacking, physical rollout at six times speed"></video>
+          </figure>
+        </div>
+      </article>
+      <p class="caption">The human and simulation views are time-aligned. Physical rollouts are separate examples.</p>
+    </section>
+
+    <section id="arx-r5" aria-labelledby="arx-r5-title">
+      <div class="section-heading"><h2 id="arx-r5-title">ARX R5 real-world experiments</h2><span class="caption">Paired robot rollouts · 4× speed</span></div>
+      <div class="arx-camera-labels" aria-hidden="true"><span>Oblique view</span><span>Overhead view</span></div>
+      <div class="arx-paired">
+        <figure>
+          <h3>Lemon into ring</h3>
+          <video controls muted playsinline preload="none" poster="assets/media/arx-r5-paired-1.jpg" src="assets/media/arx-r5-paired-1.mp4" aria-label="ARX R5 lemon into ring, oblique and overhead views of the same robot rollout at four times speed"></video>
+        </figure>
+        <figure>
+          <h3>Red block into bowl</h3>
+          <video controls muted playsinline preload="none" poster="assets/media/arx-r5-paired-2.jpg" src="assets/media/arx-r5-paired-2.mp4" aria-label="ARX R5 red block into bowl, oblique and overhead views of the same robot rollout at four times speed"></video>
+        </figure>
+        <figure>
+          <h3>Block stacking</h3>
+          <video controls muted playsinline preload="none" poster="assets/media/arx-r5-paired-3.jpg" src="assets/media/arx-r5-paired-3.mp4" aria-label="ARX R5 block stacking, oblique and overhead views of the same robot rollout at four times speed"></video>
+        </figure>
+      </div>
+      <details class="arx-more">
+        <summary>Human egocentric demonstrations (6)</summary>
+        <p class="caption">Head-camera recordings at original speed.</p>
+        <div class="arx-run-grid">
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-01.jpg" src="assets/media/arx-r5-run-01.mp4" aria-label="Human egocentric demonstration, lemon into ring, clip 1"></video><figcaption>Lemon into ring · 1</figcaption></figure>
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-02.jpg" src="assets/media/arx-r5-run-02.mp4" aria-label="Human egocentric demonstration, lemon into ring, clip 2"></video><figcaption>Lemon into ring · 2</figcaption></figure>
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-04.jpg" src="assets/media/arx-r5-run-04.mp4" aria-label="Human egocentric demonstration, red block into bowl, clip 1"></video><figcaption>Red block into bowl · 1</figcaption></figure>
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-05.jpg" src="assets/media/arx-r5-run-05.mp4" aria-label="Human egocentric demonstration, red block into bowl, clip 2"></video><figcaption>Red block into bowl · 2</figcaption></figure>
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-06.jpg" src="assets/media/arx-r5-run-06.mp4" aria-label="Human egocentric demonstration, block stacking, clip 1"></video><figcaption>Block stacking · 1</figcaption></figure>
+          <figure><video controls muted playsinline preload="none" poster="assets/media/arx-r5-run-07.jpg" src="assets/media/arx-r5-run-07.mp4" aria-label="Human egocentric demonstration, block stacking, clip 2"></video><figcaption>Block stacking · 2</figcaption></figure>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="replay-title" id="replay">
+      <div class="section-heading"><h2 id="replay-title">Replay across robot models</h2><span class="caption">Lemon replay · side view</span></div>
+      <div class="robot-grid">
+        <figure><video controls muted playsinline preload="none" poster="assets/media/xarm7-sim-side.jpg" src="assets/media/xarm7-sim-side.mp4" aria-label="xArm7 side-view simulation replay"></video><figcaption>xArm7</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="assets/media/arx_r5-sim-side.jpg" src="assets/media/arx_r5-sim-side.mp4" aria-label="ARX R5 side-view simulation replay"></video><figcaption>ARX R5</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="assets/media/franka_panda-sim-side.jpg" src="assets/media/franka_panda-sim-side.mp4" aria-label="Franka Panda side-view simulation replay"></video><figcaption>Franka Panda</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="assets/media/ur5e-sim-side.jpg" src="assets/media/ur5e-sim-side.mp4" aria-label="UR5e side-view simulation replay"></video><figcaption>UR5e</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Results</h2><a href="assets/mixed-embodiment-success-rates.csv" download>Co-training results (CSV)</a></div>
+      <figure class="paper-figure result-figure">
+        <h3>Physical robots</h3>
+        <a href="assets/research/results-physical.webp" aria-label="Open full-size physical robot results">
+          <img src="assets/research/results-physical.webp" alt="Paper results comparing real-robot success across xArm and ARX R5 with clear and occluded front views." loading="lazy" decoding="async">
+        </a>
+        <figcaption><strong>76.7%</strong> overall success · <strong>70.8%</strong> with physical front-view occlusion.</figcaption>
+      </figure>
+      <p class="caption result-note">Cross-embodiment transfer uses standalone-gripper training. Co-training combines replays from four simulated arms.</p>
+      <div class="simulation-grid">
+        <figure class="paper-figure result-figure">
+          <h3>Zero-shot cross-embodiment transfer</h3>
+          <a href="assets/research/results-cross-embodiment.webp" aria-label="Open full-size zero-shot cross-embodiment transfer results">
+            <img src="assets/research/results-cross-embodiment.webp" alt="Gripper-only training results across simulated robots and camera conditions. Under heavy occlusion Ego2Multi reaches 76.6 percent, compared with 8.1 percent for the single-view policy." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Heavy occlusion · <strong>76.6%</strong> dual view / <strong>8.1%</strong> single view.</figcaption>
+        </figure>
+        <figure class="paper-figure result-figure">
+          <h3>Mixed-embodiment co-training</h3>
+          <a href="assets/research/results-mixed-embodiment.webp" aria-label="Open full-size mixed-embodiment co-training results">
+            <img src="assets/research/results-mixed-embodiment.webp" alt="Mixed-embodiment training results across camera conditions. Under heavy occlusion Ego2Multi reaches 84.2 percent, compared with 13.8 percent for the single-view policy." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Heavy occlusion · <strong>84.2%</strong> dual view / <strong>13.8%</strong> single view.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="hardware-title" id="hardware">
+      <div class="section-heading"><h2 id="hardware-title">Capture hardware</h2></div>
+      <div class="hardware-grid">
+        <figure><img src="assets/research/human-capture.webp" width="1280" height="960" alt="An anonymized demonstrator wears a head-mounted camera while reaching toward a tabletop task." loading="lazy" decoding="async"><figcaption>Head-mounted RGB-D capture</figcaption></figure>
+        <figure><img src="assets/research/mount.webp" width="900" height="569" alt="CAD rendering of the adjustable RealSense D435 head mount." loading="lazy" decoding="async"><figcaption>RealSense D435 mount prototype</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-width footer"><a href="#top">Ego2Multi</a><span><a href="assets/ego2multi-paper.pdf">Paper</a><a href="https://github.com/LogSSim/Ego2Multi">GitHub</a></span></footer>
+</body>
+</html>
